@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Создать тест</h2>
+<form method="post">
+<label>Название</label>
+<input name="title" required>
+<label>Описание</label>
+<textarea name="description" rows="3"></textarea>
+<label>Общее время (минуты)</label>
+<input name="time_limit" type="number" value="10" min="1">
+<button>Создать</button>
+</form>
+{% endblock %}

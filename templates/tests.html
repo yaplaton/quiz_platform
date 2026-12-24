@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Доступные тесты</h2>
+{% if role == 'teacher' %}
+<p><a href="/create_test">+ Создать тест</a> · <a href="/stats">Статистика</a></p>
+{% endif %}
+{% if not tests %}
+<p style="color:#777;">Тестов пока нет.</p>
+{% else %}
+<ul>
+{% for t in tests %}
+<li>
+<div>
+<strong>{{ t.title }}</strong><br>
+<small style="color:#777;">{{ t.time_limit }} мин</small>
+</div>
+<div>
+{% if role == 'teacher' %}
+<a href="/edit_test/{{ t.id }}">Редактировать</a> · <a href="/export/{{ t.id }}">Excel</a>
+{% else %}
+<a href="/take/{{ t.id }}">Пройти</a>
+{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

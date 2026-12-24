@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация</h2>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">
+<label>Логин</label>
+<input name="login" required>
+<label>Пароль</label>
+<input name="password" type="password" required>
+<label>Кто вы</label>
+<select name="role" required>
+<option value="student">Студент</option>
+<option value="teacher">Преподаватель</option>
+</select>
+<button>Зарегистрироваться</button>
+</form>
+<p style="margin-top:20px;">Уже есть аккаунт? <a href="/login">Войти</a></p>
+{% endblock %}

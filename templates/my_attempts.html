@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои попытки</h2>
+{% if not attempts %}
+<p style="color:#777;">Вы ещё не проходили тесты.</p>
+{% else %}
+<ul>
+{% for a in attempts %}
+<li>
+<div>{{ a.title }}</div>
+<div><strong>{{ a.score }}</strong> б. · {{ a.end_time }}</div>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+<p><a href="/tests">← К тестам</a></p>
+{% endblock %}

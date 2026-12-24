@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ test.title }}</h2>
+<p style="color:#666;">{{ test.description }}</p>
+<h3>Вопросы</h3>
+{% if not questions %}
+<p style="color:#777;">Вопросов нет.</p>
+{% endif %}
+{% for item in questions %}
+<div class="q-block">
+<strong>{{ item.q.text }}</strong><br>
+<small>{{ item.q.points }} б.</small>
+<ul style="margin-top:8px;">
+{% for o in item.opts %}
+<li style="border:none; padding:2px 0;">{{ o.text }} {% if o.is_correct %}<span style="color:#27ae60;">✓</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+<h3>Добавить вопрос</h3>
+<form method="post" id="qform">
+<label>Текст вопроса</label>
+<input name="qtext" required>
+<label>Тип</label>
+<select name="qtype">
+<option value="single">Один правильный</option>
+<option value="multi">Несколько правильных</option>
+<option value="open">Открытый ответ</option>
+</select>
+<label>Баллы</label>
+<input name="points" type="number" value="1" min="1">
+<div id="options">
+<div class="opt-row">
+<input name="option" placeholder="вариант"> 
+<label style="display:inline;"><input type="checkbox" name="correct" value="0" style="width:auto;"> верный</label>
+</div>
+</div>
+<button type="button" onclick="addOpt()">+ вариант</button>
+<br>
+<button>Добавить вопрос</button>
+</form>
+<p><a href="/tests">← Назад</a></p>
+<script>
+let idx = 1;
+function addOpt() {
+  const d = document.createElement('div');
+  d.className = 'opt-row';
+  d.innerHTML = '<input name="option" placeholder="вариант"> <label style="display:inline;"><input type="checkbox" name="correct" value="'+idx+'" style="width:auto;"> верный</label>';
+  document.getElementById('options').appendChild(d);
+  idx++;
+}
+</script>
+{% endblock %}

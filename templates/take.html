@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ test.title }}</h2>
+<p>{{ test.description }}</p>
+<div class="timer" id="timer">--:--</div>
+<form method="post" id="form">
+<input type="hidden" name="start_time" value="{{ start_time }}">
+{% for item in questions %}
+<div class="q-block">
+<p><strong>{{ item.q.text }}</strong> <small>({{ item.q.points }} б.)</small></p>
+{% if item.q.type == 'open' %}
+<input name="q{{ item.q.id }}">
+{% else %}
+{% for o in item.opts %}
+<label style="display:block; margin:6px 0;">
+<input type="{% if item.q.type == 'single' %}radio{% else %}checkbox{% endif %}" name="q{{ item.q.id }}" value="{{ o.id }}" style="width:auto; margin-right:8px;">
+{{ o.text }}
+</label>
+{% endfor %}
+{% endif %}
+</div>
+{% endfor %}
+<button>Завершить тест</button>
+</form>
+<script>
+let total = {{ test.time_limit }} * 60;
+function tick() {
+  if (total <= 0) { document.getElementById('form').submit(); return; }
+  let m = Math.floor(total / 60);
+  let s = total % 60;
+  document.getElementById('timer').textContent = 'Осталось: ' + m + ':' + (s<10?'0':'') + s;
+  total--;
+  setTimeout(tick, 1000);
+}
+tick();
+</script>
+{% endblock %}

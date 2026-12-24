@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика</h2>
+{% for d in data %}
+<div class="q-block">
+<h3>{{ d.test.title }}</h3>
+<p>Средний балл: <strong>{{ d.avg }}</strong></p>
+{% if d.attempts %}
+<ul>
+{% for a in d.attempts %}
+<li>{{ a.name }} — {{ a.score }} б.</li>
+{% endfor %}
+</ul>
+{% else %}
+<p style="color:#777;">Нет попыток</p>
+{% endif %}
+</div>
+{% endfor %}
+<p><a href="/tests">← Назад</a></p>
+{% endblock %}
